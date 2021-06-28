@@ -27,3 +27,10 @@ INNER JOIN stock USING (product_id)
 GROUP BY
 	product_name
 ORDER BY stock.quantity;
+
+
+--3
+select 
+	sum() -- campo para somar a quantidade de itens no stock
+from stock
+
