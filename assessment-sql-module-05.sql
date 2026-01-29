@@ -41,19 +41,22 @@ insert into stock (product_id, quantity) values (5, 0);
 -- Dica 1 há um erro de sintaxe (lembre que o Group By precisa estar com a mesma quantidade de colunas do SELECT)
 -- Dica 2 ordene pela quantidade decrescente de produtos
 
+-- SELECT CORRIGIDO:
 SELECT
-	name product_name,
-	stock.quantity product_stock
+	product.name AS product_name,
+	SUM(stock.quantity) AS product_stock
 FROM
 	product
 INNER JOIN stock USING (product_id)    	
 GROUP BY
-	product_name
-ORDER BY stock.quantity;
+	product.name
+ORDER BY product_stock DESC;
 
 
 --3
-select 
-	sum() -- campo para somar a quantidade de itens no stock
-from stock
+
+-- SELECT CORRIGIDO:
+SELECT 
+	SUM(quantity) AS total_items -- campo para somar a quantidade de itens no stock
+FROM stock;
 
